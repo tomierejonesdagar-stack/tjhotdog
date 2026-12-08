@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tjhotdog</title>
+<style>
+  body {
+    margin: 0; min-height: 100vh; background: #0f2a1a; color: #f5efe6;
+    font-family: Georgia, serif; text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 2rem 1rem; overflow-x: hidden;
+  }
+  .big { font-size: 5rem; }
+  h1 { font-size: clamp(2rem, 8vw, 3.5rem); color: #ef5350; margin: 0.5rem 0; }
+  .card {
+    background: #163d26; border-radius: 16px; padding: 1.2rem 1.6rem;
+    margin: 1.2rem 0; max-width: 26rem; font-style: italic;
+  }
+  button {
+    background: #ef5350; color: #fff; border: 0; border-radius: 999px;
+    padding: 0.7rem 1.5rem; font-size: 1rem; cursor: pointer;
+  }
+  .flake {
+    position: fixed; top: -2rem; color: #fff; opacity: .8; pointer-events: none;
+    animation: fall linear infinite;
+  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+  <div class="big">🎅🌭</div>
+  <h1>tjhotdog</h1>
+  <div class="card" id="wish">Tap the button for a festive wish.</div>
+  <button id="btn">🎄 Unwrap a wish</button>
+<script>
+  const wishes = [
+    'Merry Christmas from the hot dog stand!',
+    'May your holidays be loaded with all the toppings.',
+    'Wishing you a snowy, cozy, delicious season.',
+    'Hope Santa brings you extra mustard.',
+    'Jingle bells, hot dog smells!'
+  ];
+  document.getElementById('btn').onclick = () => {
+    document.getElementById('wish').textContent =
+      wishes[Math.floor(Math.random() * wishes.length)];
+  };
+  for (let i = 0; i < 30; i++) {
+    const f = document.createElement('div');
+    f.className = 'flake';
+    f.textContent = '❄';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = 10 + Math.random() * 18 + 'px';
+    f.style.animationDuration = 6 + Math.random() * 8 + 's';
+    f.style.animationDelay = -Math.random() * 10 + 's';
+    document.body.appendChild(f);
+  }
+</script>
+</body>
+</html>
